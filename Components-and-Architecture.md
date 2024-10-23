@@ -2,7 +2,7 @@
 GDMSCoder consists of two primary components a Godot GDExtension .dll file called GDMiniScript, and a Godot project written in GDScript, which is primary focus of this repository, and will be referenced as GDMSCoder from now on, instead of using some more verbose reference such as “GDMSCoder Godot Project components” or similar. Hopefully the context in which it is referenced makes it clear whether we are discussing the whole repository, or just the Godot project components.
 
 # Components
-## GDMiniScript
+## [GDMiniScript](https://github.com/SynapticBytes/GDMSCoder/wiki/GDMiniScript)
 GDMiniScript is a GDExtension, a windows .DLL created in C++. This extension is an interface between the Godot engine, and the scripting language [MiniScript](https://miniscript.org), written by [Joe Strout](https://github.com/JoeStrout). MiniScript is a small but powerful scripting language that can easily be embedded into many other programs, to offer end-user scripting capabilities.
 
 GDMiniScript manages the calls from GDScript to the MiniScript engine, and adds some of its own unique elements to take advantage of what Godot offers, that can be used in conjunction with the MiniScript language. This makes it a custom superset of the MiniScript language to make it easy for GDScript programmers to offer the end users of their software, the ability to write their own scripts to interface with and control the Godot program.
