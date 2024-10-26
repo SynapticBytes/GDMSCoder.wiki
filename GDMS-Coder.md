@@ -54,5 +54,5 @@ This will be where the text expansion configuration resource can be loaded, edit
 
 This will be future functionality. Currently, there is a small number of expanders hard coded in the MiniScriptCode.gd script. Search for the definition of the `shortcut_mappings` variable to check out the current expansions possible. The expander character can also be configured here currently.
 
-### TestGlobal
+#### TestGlobal
 This is purely a debugging function, also associated with the three testing buttons below the QuickScript buttons in the UI. This will likely be deleted before too long.
