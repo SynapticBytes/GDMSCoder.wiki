@@ -5,7 +5,7 @@ When you load up GDMSCoder, you are presented with the editor window. There is a
 ## Editor Window
 GDMiniScript scripts are written in the editor window. This window is a standard Godot [CodeEdit](https://docs.godotengine.org/en/stable/classes/class_codeedit.html) node, so has all of the advanced code editing features available to this node. There is a syntax highlighting via a custom theme, and more themes will be able to be selected by the end user in future. I have added a custom line/column position display in the bottom right of the editor window. There will also be hotkey substitution functionality added as well, to speed up coding time, where any short string can be designated, when the expand function key is pressed, to be replaced by any arbitrary string.
 
-The scripts being edited can be saved and loaded via options under the _File_ menu. These scripts are stored in the *user://* folder that Godot provides as standard. The file dialog is a standard Godot [FileDialog](https://docs.godotengine.org/en/stable/classes/class_filedialog.html) class with basic configuration. At the moment, the user has choice where under this structure they put the script files. You may want to use this folder for your own software purposes and restrict user scripts to a certain location. Checkout the Godot documentation on this class if you wish to further modify the dialog behaviour.
+_Side Note:_ _There is no reason this editor cannot be used to write and edit any text you like, and saved as Godot resource files (currently). The assumptions currently made for using the attached features will be that it is GDMiniScript code however. The project could be easily customised though to allow editing of other programming language or any type of document, if so desired._
 
 ![GDMSCoder-UI](https://github.com/user-attachments/assets/19e13f3d-85e2-4c8e-b607-e8beb9a01011)
 
@@ -25,4 +25,5 @@ At the moment, there is no indication of what is in these slots before saving/lo
 
 Quick Scripts are stored in a _save_ sub-directory of the _user:://_ directory. They have their own class type of QuickScripts, rather than the UserScript class of user scripts, so should not be saved & loaded via the normal file save/load menu items at this time. A future enhancement may see these combined into a generic GDMSScript class. While this is highly desirable, it would be a compatibility breaking change, so is not without consequences. *** ***Early adopters please be aware of this*** ***
 
-
+### ***User Scripts***
+The scripts being edited can be saved and loaded via options under the _File_ menu. These scripts are stored in the *user://* folder that Godot provides as standard. The file dialog is a standard Godot [FileDialog](https://docs.godotengine.org/en/stable/classes/class_filedialog.html) class with basic configuration. At the moment, the user has choice where under this structure they put the script files. You may want to use this folder for your own software purposes and restrict user scripts to a certain location. Checkout the Godot documentation on this class if you wish to further modify the dialog behaviour.
