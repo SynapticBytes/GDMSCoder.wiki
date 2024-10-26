@@ -38,3 +38,21 @@ The other current option available is the _Revert to Autosave_ menu option. This
 Script Themes are a current feature of the Godot CodeEdit node, but at the moment can only be configured manually via the ScriptTheme.gd Godot GDScript and the script_theme.tres resource file, stored under the _custom_ file in the project tree. The menu option is there to allow the end user to load, save and edit their own custom colours in future. This is an optional feature, so low priority currently.
 
 ### ***DevTools***
+The DevTools menu should only appear for you, the developer, while coding your program. It is intended to be an easy way to modify the GDMSCoder configuration values. This is an example of where this editor is useful for more than just GDMiniScript editing.
+
+#### Load/Save Aliases
+The _Load Alias_ and _Save Alias_ menu options do exactly what they save - load and save alias scripts. Aliases are in fact GDMiniScript scripts and are a core concept to you being able to expand GDMiniScript with your own GDScript functions. A separate page is required to fully explain, so proceed to Aliases page for more information.
+
+#### Edit Configuration (yet to be implemented)
+This option will allow you to load and edit the global configuration file which contains various parameters that control how GDMSCoder and GDMiniScript work. This will be explained in detail on the Configuration page
+
+#### Open Watch Window (optional, yet to be implemented)
+This is a debugging idea of mine, to enable monitoring values being passed between GDMSCoder and GDMiniScript, to assist debugging. This may never be implemented, depending on whether there is a demand and feasibility.
+
+#### Load/Save Expanders
+This will be where the text expansion configuration resource can be loaded, edited and saved. Text expansions allow you to type a short text string followed by the expansion trigger key, and have that short string expanded into a longer string. For example, typing `fun` and pressing the `~` key, will replace the `fun` string with a function definition snippet, and position the carat at the first input parameter of the function.
+
+This will be future functionality. Currently, there is a small number of expanders hard coded in the MiniScriptCode.gd script. Search for the definition of the `shortcut_mappings` variable to check out the current expansions possible. The expander character can also be configured here currently.
+
+### TestGlobal
+This is purely a debugging function, also associated with the three testing buttons below the QuickScript buttons in the UI. This will likely be deleted before too long.
