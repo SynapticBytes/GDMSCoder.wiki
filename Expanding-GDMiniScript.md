@@ -1,8 +1,11 @@
+***Expanding GDMiniScript with gdms.call() and Aliases***
+
 As well as being a bridge between MiniScript and Godot, allowing MiniScript scripts to run in the Godot environment, GDMiniScript allows you, the developer, to customise the MiniScript language by adding your own functions that do something you want your end users to be able to control. MiniScript has no native UI commands, as it is system and environment agnostic. Apart from the MiniScript `print` command, which even then has to be customised in every environment, as no two languages or operating system treat printing the same way, MiniScript has no built in user interface functions. It doesn't know whether it is running on a headless Raspberry Pi with has no user interaction, in a DOS emulator which only has text input & output via a keyboard, on a tablet using touch controls for input, or on a VR Headset, where the outputs are anything but conventional.
 
 So, you may want your own function for your users to write that, for example, controls Godot Sprites. While I could do this for you, but adding a custom Intrinsic to the GDMiniScript extension, I don't plan at this stage on re-implementing every Godot feature as a GDMiniScript function for end users to use. So I have provided the mechanism for you to use my generic gdms.call() method in the GDMiniScript extension, to be able to call back to GDScript and execute and function you want to write yourself. Additionally, to simplify the cognitive load on your end users scripting, the use of Aliases withing the MiniScript scripts will simplify things for your users, so they don't have to remember complicated gdms.call function calls.
 
 ***A Simple Example***
+
 Jumping straight in, here a simple of example that I have implemented to demonstrate, in GDMSCoder.
 
 We want to expand MiniScript and add a function to display a popup window on the screen, with some arbitrary text, and have it disappear after a certain number of seconds. So you write some GDScript code to do this, as you normally would, taking the display string and display time as inputs. The gdms.call to trigger your GDScript method might be something like this.
