@@ -1,14 +1,19 @@
 # GMDSCoder Godot Project Architecture
 
 ## GDMSCoder UI
-When you load up GDMSCoder, you are presented with the editor window. There is a Menu bar at the top of the screen, the script editing window in the middle, the script log window under that and if displayed the console window below that. To the right, there are multiple buttons to control script execution, some configuration controls, and several buttons to use with the Quick Scripts feature, along with a couple of test buttons for internal testing only, that will be removed in future versions. The below screenshot is as of v 0.8.0 pre-alpha, so is subject to change. Not all of the menu options have been implemented yet.
+When you load up GDMSCoder, you are presented with the editor window. There is a menu bar at the top of the screen, the script editing window in the middle, the script log window under that and if displayed the console window below that. To the right, there are multiple buttons to control script execution, some configuration controls, and several buttons to use with the Quick Scripts feature, along with a couple of test buttons for internal testing only, that will be removed in future versions. The below screenshot is as of v 0.8.0 pre-alpha, so is subject to change. Not all of the menu options have been implemented yet.
 
 ### Editor Window
 GDMiniScript scripts are written in the editor window. This window is a standard Godot [CodeEdit](https://docs.godotengine.org/en/stable/classes/class_codeedit.html) node, so has all of the advanced code editing features available to this node. There is a syntax highlighting via a custom theme, and more themes will be able to be selected by the end user in future. I have added a custom line/column position display in the bottom right of the editor window. There will also be hotkey substitution functionality added as well, to speed up coding time, where any short string can be designated, when the expand function key is pressed, to be replaced by any arbitrary string.
 
+The scripts being edited can be saved and loaded via options under the _File_ menu. These scripts are stored in the *user://* folder that Godot provides as standard. The file dialog is a standard Godot [FileDialog](https://docs.godotengine.org/en/stable/classes/class_filedialog.html) class with basic configuration. At the moment, the user has choice where under this structure they put the script files. You may want to use this folder for your own software purposes and restrict user scripts to a certain location. Checkout the Godot documentation on this class if you wish to further modify the dialog behaviour.
+
 ![GDMSCoder-UI](https://github.com/user-attachments/assets/19e13f3d-85e2-4c8e-b607-e8beb9a01011)
 
 ### Auto Save & Quick Scripts
+
+All scripts are saved as Godot resource files (.tres). This allows them to be edited direct;y from the Godot project editor if necessary, although trying to edit the actual script text this way isn't recommended as it is a a small label sized text box in the Godot UI, so not easy to do for large multi-line text information. I would prefer scripts have their own custom .gdms extension, but further investigation to see if I can write a custom Godot Editor plugin to facilitate editing in the Godot UI needs to happen, before this will occur.
+
 #### ***Auto-Save***
 The editor can be configured to auto-save the current script being edited every X minutes. At the moment the duration must be set manually through a configuration variable, but will be optionally exposed to the end user in a future update. If there is a need, I can also configure this to every X seconds, instead of minutes.
 
@@ -18,5 +23,7 @@ If a user realises they have made a recent mistake and wish to revert to the aut
 Similar to the auto-save, a quick script is a user-controlled snapshot of the current script state. There are three quick script slots available to save or load by clicking on the required slot button. This is a quick way to make changes and test out code safely, with the ability to quickly save and re-load one of the three available quick-script saves, without having to go through the _File->Save/Load_ process instead. Users should be aware however that to provide minimal interruption to the coders flow, the save is immediate, so will overwrite the save slot requested, with no questions asked. Similarly, the load immediately loads up the script saved in that quick-script slot, overwriting what is on the screen, although it will activate and auto-save first, so the user does have one shot at recovering their overwritten script if they loaded a saved on by accident.
 
 At the moment, there is no indication of what is in these slots before saving/loading. A future update will provide a little more context around the contents of the quick scripts, but the form of this is yet to be decided.
+
+Quick Scripts are stored in a _save_ sub-directory of the _user:://_ directory. They have their own class type of QuickScripts, rather than the UserScript class of user scripts, so should not be saved & loaded via the normal file save/load menu items at this time. A future enhancement may see these combined into a generic GDMSScript class. While this is highly desirable, it would be a compatibility breaking change, so is not without consequences. *** ***Early adopters please be aware of this*** ***
 
 
