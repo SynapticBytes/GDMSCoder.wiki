@@ -44,7 +44,7 @@ The DevTools menu should only appear for you, the developer, while coding your p
 The _Load Alias_ and _Save Alias_ menu options do exactly what they save - load and save alias scripts. Aliases are in fact GDMiniScript scripts and are a core concept to you being able to expand GDMiniScript with your own GDScript functions. A separate page is required to fully explain, so proceed to [Aliases](https://github.com/SynapticBytes/GDMSCoder/wiki/Aliases) page for more information.
 
 #### Edit Configuration (yet to be implemented)
-This option will allow you to load and edit the global configuration file which contains various parameters that control how GDMSCoder and GDMiniScript work. This will be explained in detail on the Configuration page
+This option will allow you to load and edit the global configuration file which contains various parameters that control how GDMSCoder and GDMiniScript work. This will be explained in detail on the [Configuration](https://github.com/SynapticBytes/GDMSCoder/wiki/Configuration) page
 
 #### Open Watch Window (optional, yet to be implemented)
 This is a debugging idea of mine, to enable monitoring values being passed between GDMSCoder and GDMiniScript, to assist debugging. This may never be implemented, depending on whether there is a demand and feasibility.
