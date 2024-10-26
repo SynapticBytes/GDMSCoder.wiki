@@ -41,7 +41,7 @@ Script Themes are a current feature of the Godot CodeEdit node, but at the momen
 The DevTools menu should only appear for you, the developer, while coding your program. It is intended to be an easy way to modify the GDMSCoder configuration values. This is an example of where this editor is useful for more than just GDMiniScript editing.
 
 #### Load/Save Aliases
-The _Load Alias_ and _Save Alias_ menu options do exactly what they save - load and save alias scripts. Aliases are in fact GDMiniScript scripts and are a core concept to you being able to expand GDMiniScript with your own GDScript functions. A separate page is required to fully explain, so proceed to Aliases page for more information.
+The _Load Alias_ and _Save Alias_ menu options do exactly what they save - load and save alias scripts. Aliases are in fact GDMiniScript scripts and are a core concept to you being able to expand GDMiniScript with your own GDScript functions. A separate page is required to fully explain, so proceed to [Aliases](https://github.com/SynapticBytes/GDMSCoder/wiki/Aliases) page for more information.
 
 #### Edit Configuration (yet to be implemented)
 This option will allow you to load and edit the global configuration file which contains various parameters that control how GDMSCoder and GDMiniScript work. This will be explained in detail on the Configuration page
