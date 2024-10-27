@@ -23,8 +23,18 @@ As well as being the hook into the GDExtension, it also provides the following f
   - Loads your project specific aliases.tres resource file and sends it to GDMiniScript, to inject into the user scripts whenever they run. An aliases resource file is not mandatory, and will be ignored if it doesn't exist, so it's up to you if you wish to use this functionality, but I highly recommend it if you are providing your own custom GDMiniScript functions to your end users
   - Contains the GDScript functions you want to execute when your Alias functions are called by your end user scripts. In GDMSCoder, this is the simple `my_popup` function, so is fairly succinct. If you are using significant numbers of Alias functions, it may make more sense to break them out into their own scripts. In which case, you can use the code in MSController as shell functions to facilitate the interface with GDMiniScript, and pass the call values onto your own GDScript code living elsewhere in your project. This is a current architecture limitation in GDMiniScript that may be enhanced in future versions to make it easier to trigger your alias functions directly where they live in your project, without requiring this intermediate function definition.
 
-
 # Autoloads
+GDMSCoder uses a couple of [Autoload](https://docs.godotengine.org/en/stable/tutorials/best_practices/autoloads_versus_internal_nodes.html) scripts to facilitate singleton access to some features. This was done early in code development as a recommended way to avoid some global access issues. I'm no longer convinced this is the best way to handle these functions, but for the sake of progress, they work and I have not had time or reason to consider refactoring at this stage. However, this may change in future versions.
+
+Two Autoload scripts exist to manage Quickscripts
+***Auto.gd***
+This script is not attached to any node. It is added in _Project->ProjectSettings->Globals_ where Autoloads are defined, which makes its functionality available across all scenes in the project. Within this script is defined the signals for Auto-save and QuickScripts and some fwork in progress functionality around tracking when Quickscripts are updated. This can largely be ignored for now, but is required with the GDMSCode in version 0.8.0 pre-alpha at least.
+
+There is also a generic status logging function called `slog` which sends colour coded text strings to the LogView window, for use in debugging and to help display runtime log messages of various warning levels. This is currently in use in Main.gd to notify whenever an autosave of the currently open script is done, but can be used by any script if additional functionality needs to be logged in the in-game console log window.
+
+***SaveLoadButtons.gd***
+This script simply emits the signal to load or save the specific QuickScript depending on which QuickScript button is pressed. This code is definitely up for review in future, for moving within the main editor code, and possibly replacing the fixed three QuickScript slots, with a more generic way of handling QuickScripts. For now, it works, so if it isn't broken, I'm not fixing it yet.
+
 ## Auto Save & Quick Scripts
 
 # MiniScriptCode Node
