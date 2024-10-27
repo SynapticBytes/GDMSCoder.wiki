@@ -13,10 +13,17 @@ The Main Node is a simple Node2D node that acts as the parent to all of the GDMS
   - Starts the Auto-save timer if one is configured
   - Sets up the functions for saving & loading Auto-save and QuickScripts
 
-
-
-
 # MSController Node
+MSController is the GDMiniScript GDExtension node. It extends GDMiniScript, enabling the extension to be used within your code. The expectation is that this node will have Godot `UniqueName` to allow it to be access from anywhere in the scene via this name. This allows you to make the MDMiniScript method calls using simple syntax such as 
+>%MSController.load_aliases(_alias-script_)
+
+This node also acts as the control point for signals passing between GDSCript and GDMiniScript. If you inspect the signals on this node, you will see the connects for the GDMiniScript bult-in Intrinsic functions, and see how they are linked to the GDScript methods that implement what happens when signalled by GDMiniScript.
+
+As well as being the hook into the GDExtension, it also provides the following functionality in the attached MSController.gd GDScript : -
+  - Loads your project specific aliases.tres resource file and sends it to GDMiniScript, to inject into the user scripts whenever they run. An aliases resource file is not mandatory, and will be ignored if it doesn't exist, so it's up to you if you wish to use this functionality, but I highly recommend it if you are providing your own custom GDMiniScript functions to your end users
+  - Contains the GDScript functions you want to execute when your Alias functions are called by your end user scripts. In GDMSCoder, this is the simple `my_popup` function, so is fairly succinct. If you are using significant numbers of Alias functions, it may make more sense to break them out into their own scripts. In which case, you can use the code in MSController as shell functions to facilitate the interface with GDMiniScript, and pass the call values onto your own GDScript code living elsewhere in your project. This is a current architecture limitation in GDMiniScript that may be enhanced in future versions to make it easier to trigger your alias functions directly where they live in your project, without requiring this intermediate function definition.
+
+
 # Autoloads
 ## Auto Save & Quick Scripts
 
