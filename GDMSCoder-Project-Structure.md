@@ -37,7 +37,9 @@ This script simply emits the signal to load or save the specific QuickScript dep
 
 ## Auto Save & Quick Scripts
 GDMSCoder implements two mechanisms to help GDMiniScript coders with the save/load process for their scripts.
+
 ***Auto Save***
+
 The current script being edited in GDMSCoder will be automatically backed up every N minutes, where N is a number setup in the configuration parameters resource file. In additional to this parameter, there are two additional booleans that can be set to determine whether the last autosave is reloaded when GDMSCoder starts, and whether the current script is saved when the application quits.
 
 These values can be set directly in the Godot IDE by editing the 'config.tres' file under the 'custom' folder. There is also plans for a future update to the 'DevTools' menu items, to allow editing these values while GDMSCoder is running.
@@ -45,11 +47,24 @@ These values can be set directly in the Godot IDE by editing the 'config.tres' f
 Note the class of the AutaSave resource file is `QuickScripts`.
 
 ***Quick Scripts***
-Quick Scripts was designed to allow the person writing their GDMiniScript code to quickly save or load the current script with one button, instead of having to go through the 'File->Load/Save' menus just to try out code variations and revert back quickly, and also as a way to have some quickly accessible template code. As such, I wanted to have the quickest way possible to manage this process. There are three quick save slots available. The current implementation is therefore a set of six buttons. Three to save each slot, and three to load each slot. While this is a fixed limit, the other option of having a variable number of slots would require at least two button/mouse clicks to save & load. Time and feedback from the community will influence the future direction of how this should ultimately be implemented.
+
+Quick Scripts (Class: QuickScripts) was designed to allow the person writing their GDMiniScript code to quickly save or load the current script with one button, instead of having to go through the 'File->Load/Save' menus just to try out code variations and revert back quickly, and also as a way to have some quickly accessible template code. As such, I wanted to have the quickest way possible to manage this process. There are three quick save slots available. The current implementation is therefore a set of six buttons. Three to save each slot, and three to load each slot. While this is a fixed limit, the other option of having a variable number of slots would require at least two button/mouse clicks to save & load. Time and feedback from the community will influence the future direction of how this should ultimately be implemented.
 
 One compromise to again provide a speedy process is that there is limited feedback and validation of the save/load processes. This does mean that saving & loading are instant processes that overwrite the selected save slot with the current script, and similarly wipe out the currently edited script, reloading the save slot instantly. One feature was added to help when a load overwrites your script by accident. If enabled, the AutoSave will backup the existing script before it is overwritten. This means if you accidentally load a QuickSave script over top of your existing script, you have until the next AutoSave interval, to revert back to the script being edited before the QuickScript was loaded. But if not done before the next AutoSave interval is triggered, your previous edits are lost forever.
 
 # MiniScriptCode Node
+This is the main editor node which implements a Godot CodeEdit window, and enhances it with additional functionality. AS such, it is the most complicated part of GDMSCoder. Further documentation on all it's features will be added at a later date in a separate page
+
 # Signals
+There are a number of signals used across the code and within the GDMiniScript library itself, to control functionality. More documentation of these will be provided at a later date.
+
 # Resource Files
+Multiple Resource files (.tres) are used in GDMSCoder. Here's a quick overview: -
+- Resources/Aliases.tres - contains the GDMiniScript alias code to be injected into each user script when it executes
+- custom/config.tres - contains the configuration parameters used by GDMSCoder and GDMiniScript
+- GDMSExamples/* - all of the .tres files in this folder are example UserScripts that users can load into the editor
+- Script_Themes/* - the .tres files in this folder are the different script theme settings that will be available. This is a WIP not yet implemented and subject to change. The current theme is hard coded into the ScriptTheme.gd GDScript file under the Scripts folder
+- user://save/quick_script_* - these files are the QuickScripts saved user scripts, where the * is replaced with the current QuickSave number. These are not directly editable by the user, however loading them into the editor is not currently trapped and will crash the program if attempted. This will be fixed in the next next major update to rejecting these files if an attempt is made to load them, or to try and hide them completely from the user
+
+Some changes to this list are to be expected as functionality is refined. Names may change, locations may change, more resource files may be added, or some of the above may be consolidated.
 
