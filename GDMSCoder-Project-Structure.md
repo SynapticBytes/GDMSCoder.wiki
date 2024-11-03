@@ -36,6 +36,18 @@ There is also a generic status logging function called `slog` which sends colour
 This script simply emits the signal to load or save the specific QuickScript depending on which QuickScript button is pressed. This code is definitely up for review in future, for moving within the main editor code, and possibly replacing the fixed three QuickScript slots, with a more generic way of handling QuickScripts. For now, it works, so if it isn't broken, I'm not fixing it yet.
 
 ## Auto Save & Quick Scripts
+GDMSCoder implements two mechanisms to help GDMiniScript coders with the save/load process for their scripts.
+***Auto Save***
+The current script being edited in GDMSCoder will be automatically backed up every N minutes, where N is a number setup in the configuration parameters resource file. In additional to this parameter, there are two additional booleans that can be set to determine whether the last autosave is reloaded when GDMSCoder starts, and whether the current script is saved when the application quits.
+
+These values can be set directly in the Godot IDE by editing the 'config.tres' file under the 'custom' folder. There is also plans for a future update to the 'DevTools' menu items, to allow editing these values while GDMSCoder is running.
+
+Note the class of the AutaSave resource file is `QuickScripts`.
+
+***Quick Scripts***
+Quick Scripts was designed to allow the person writing their GDMiniScript code to quickly save or load the current script with one button, instead of having to go through the 'File->Load/Save' menus just to try out code variations and revert back quickly, and also as a way to have some quickly accessible template code. As such, I wanted to have the quickest way possible to manage this process. There are three quick save slots available. The current implementation is therefore a set of six buttons. Three to save each slot, and three to load each slot. While this is a fixed limit, the other option of having a variable number of slots would require at least two button/mouse clicks to save & load. Time and feedback from the community will influence the future direction of how this should ultimately be implemented.
+
+One compromise to again provide a speedy process is that there is limited feedback and validation of the save/load processes. This does mean that saving & loading are instant processes that overwrite the selected save slot with the current script, and similarly wipe out the currently edited script, reloading the save slot instantly. One feature was added to help when a load overwrites your script by accident. If enabled, the AutoSave will backup the existing script before it is overwritten. This means if you accidentally load a QuickSave script over top of your existing script, you have until the next AutoSave interval, to revert back to the script being edited before the QuickScript was loaded. But if not done before the next AutoSave interval is triggered, your previous edits are lost forever.
 
 # MiniScriptCode Node
 # Signals
