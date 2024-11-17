@@ -17,7 +17,7 @@ The GDMSCoder Node is a simple Node2D node that acts as the parent to all of the
 GDMSEditor is the GDMiniScript GDExtension node. It extends GDMiniScript, enabling the extension to be used within your code. The expectation is that this node will have Godot `UniqueName` to allow it to be access from anywhere in the scene via this name. This allows you to make the GDMiniScript method calls using simple syntax such as 
 >%GDMSEditor.load_aliases(_alias-script_)
 
-This node also acts as the control point for signals passing between GDSCript and GDMiniScript. If you inspect the signals on this node, you will see the connects for the GDMiniScript built-in Intrinsic functions, and see how they are linked to the GDScript methods that implement what happens when signaled by GDMiniScript.
+This node also acts as the control point for signals passing between GDScript and GDMiniScript. If you inspect the signals on this node, you will see the connects for the GDMiniScript built-in Intrinsic functions, and see how they are linked to the GDScript methods that implement what happens when signaled by GDMiniScript.
 
 As well as being the hook into the GDExtension, it also provides the following functionality in the attached GDMSEditor.gd GDScript : -
   - Loads your project specific aliases.tres resource file and sends it to GDMiniScript, to inject into the user scripts whenever they run. An aliases resource file is not mandatory, and will be ignored if it doesn't exist, so it's up to you if you wish to use this functionality, but I highly recommend it if you are providing your own custom GDMiniScript functions to your end users
@@ -52,8 +52,8 @@ Quick Scripts (Class: QuickScripts) was designed to allow the person writing the
 
 One compromise to again provide a speedy process is that there is limited feedback and validation of the save/load processes. This does mean that saving & loading are instant processes that overwrite the selected save slot with the current script, and similarly wipe out the currently edited script, reloading the save slot instantly. One feature was added to help when a load overwrites your script by accident. If enabled, the AutoSave will backup the existing script before it is overwritten. This means if you accidentally load a QuickSave script over top of your existing script, you have until the next AutoSave interval, to revert back to the script being edited before the QuickScript was loaded. But if not done before the next AutoSave interval is triggered, your previous edits are lost forever.
 
-# GDMSEditor Node
-This is the main editor node which implements a Godot CodeEdit window, and enhances it with additional functionality. As such, it is the most complicated part of GDMSCoder. Further documentation on all it's features will be added at a later date in a separate page
+# GDMSCode Node
+This is the main script editing node which implements a Godot CodeEdit window, and enhances it with additional functionality. As such, it is the most complicated part of GDMSCoder. Further documentation on all it's features will be added at a later date in a separate page
 
 # Signals
 There are a number of signals used across the code and within the GDMiniScript library itself, to control functionality. More documentation of these will be provided at a later date.
