@@ -25,6 +25,29 @@ As mentioned above, the Godot and MiniScript data environments are not a 1:1 mat
 
 One thing to note is how variable scope in MiniScript works. Read the MiniScript manual for details, but for GDMiniScript purpose the use of the MiniScript `globals` environment is very important. This is the highest level of data container within MiniScript. Anything stored in globals is available from anywhere in MiniScript. GDMiniScript exposes access to the MiniScript `globals` environment, allowing it to be accessed from GDScript for both storage and retrieval of values across the two environments. An important point is that this environment is local to each executing MiniScript script run.
 
+### Accessing MiniScript Globals from GDScript
+There are currently two methods provided by GDMiniScript to GDScript, to allow the MiniScript Global Context access.
+
+#### get_ms_global & set_ms_global
+Usage is best explained with the following trivial GDScript example
+
+```
+func _on_pressed():
+	var global_value = %GDMSEditor.get_ms_global("test_var")
+	text = str(global_value)
+	%GDMSEditor.set_ms_global("godot_variant",global_value, true)
+```
+
+In this example, %GDMSEditor is the unique node name for the GDMiniScript extension. When the `_on_pressed` event is triggered, a variant variable is assigned the value of the MiniScript variable "test_var", if it exists, when the get_ms_global method is called. If the named variable does not exist in the Global context, a null value is returned. If  there is an error looking up the value due to unforeseen circumstances, the executing script will be stopped and a log message printed. As the value returned is a variant, that value is then cast to a string and set to the nodes "text" property.
+
+The last line of code uses the `set_ms_global` method to store the retrieved value back into the Global context, converting it from a Godot Variant type, to a MiniScript Value type in the process. The variable name stored to is "godot_variant". 
+
+Note the final boolean parameter to the call. This is auto_global flag. When this is false, a check will be performed before creating a new Global variable, to see if that variable already exists. If it does not exist in the Global context, the call will fail and return false. This avoids having GDScript code polluting the MiniScript Global context with new variables which are outside of the user script control. If auto_global is set to true, either an existing Global variable that matches the name will have its value updated, or a new variable with this name will be created, and the call will return true.
+
+One other condition will return a false value from this call. If, for some reason, the GDMiniScript virtual machine does not exist, a false value will be returned and a log message printed.
+
+### Preserving Globals
+
 GDMiniScript takes the globals access one step further, and is able to preserve a copy of the MiniScript globals environment between execution of different script files. There is a configuration parameter for GDMiniScript, called `_preserve_globals` which when set to true, makes a copy of the globals when required, and restores it when a new script is executed. This allows preservation of environment data and sharing across multiple script invocations. Of course, this could lead to some data conflicts if not used carefully, so can be disabled if not necessary, and a while new variable context will be created each time a new script is run.
 
 ## GDMiniScript Data Store
