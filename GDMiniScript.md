@@ -59,7 +59,28 @@ Keep in mind when using this method, that you are updating variables that the us
 GDMiniScript takes the globals access one step further, and is able to preserve a copy of the MiniScript globals environment between execution of different script files. There is a configuration parameter for GDMiniScript, called `_preserve_globals` which when set to true, makes a copy of the globals when required, and restores it when a new script is executed. This allows preservation of environment data and sharing across multiple script invocations. Of course, this could lead to some data conflicts if not used carefully, so can be disabled if not necessary, and a while new variable context will be created each time a new script is run.
 
 ## GDMiniScript Data Store
-On top of the MiniScript `globals` environment, GDMiniSCript has it's own internal data store, called, perhaps unoriginally, the `Store`. This store is used internally in GDMiniScript for several internal data management purposes, but has some use now, and will have more use in the future, to allow additional functionality to be built into GDMiniScript that does not necessarily need to interact with the MiniScript interpreter directly, and to allow your GDScript code to interact with GDMiniScript if end user scripts are not involved (for example, extension configuration data). For now, it is enough to know that there are separate functions to access the MiniScript globals data vs the GDMiniScript store data. See the API reference to identify which is which.
+On top of the MiniScript `globals` environment, GDMiniSCript has it's own internal data store, called, perhaps unoriginally, the `Store`. This store is used internally in GDMiniScript for several internal data management purposes, but has some use now, and will have more use in the future, to allow additional functionality to be built into GDMiniScript that does not necessarily need to interact with the MiniScript interpreter directly, and to allow your GDScript code to interact with GDMiniScript if end user scripts are not involved (for example, extension configuration data). To provide the simplest implementation, all variables are stores as Variants, so it is up to you to do any required type checking yourself.
+
+### set_var, get_var and has_var
+There are three methods available in the GDMiniScript extension to manipulate these Store variables, and their usage is very basic.
+
+```
+<GDMiniScriptNodeName>.set_var(variable_name: String, variable_value: Variant)
+```
+
+This simply saves the value of the variable `variable_value` into the named variable `variable_name`.
+
+```
+var stored_variable_value = <GDMiniScriptNodeName>.get_var(variable_name: String)
+```
+
+This returns the value in the stored variable, or null if the variable does not exist.
+
+```
+bool stored_variable_value = <GDMiniScriptNodeName>.has_var(variable_name: String)
+```
+
+This returns `true` or `false` depending on whether the named variable exists in the store
 
 ## Intrinsics
 An Intrinsic in the context of GDMiniScript is an extension to the MiniScript language, adding custom function/method calls (from now on, I will use these terms interchangeably) that may add new functionality to the language to do things that native MiniScript does not do, such as adding Godot UI element control directly into MiniScript, or just act as the glue that joins the two interfaces of MiniScript and Godot together, such as moving data between the two language, which have slight different data and variable structures, so need some translation across the interface.
