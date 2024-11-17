@@ -26,7 +26,7 @@ As mentioned above, the Godot and MiniScript data environments are not a 1:1 mat
 One thing to note is how variable scope in MiniScript works. Read the MiniScript manual for details, but for GDMiniScript purpose the use of the MiniScript `globals` environment is very important. This is the highest level of data container within MiniScript. Anything stored in globals is available from anywhere in MiniScript. GDMiniScript exposes access to the MiniScript `globals` environment, allowing it to be accessed from GDScript for both storage and retrieval of values across the two environments. An important point is that this environment is local to each executing MiniScript script run.
 
 ### Accessing MiniScript Globals from GDScript
-There are currently two methods provided by GDMiniScript to GDScript, to allow the MiniScript Global Context access.
+There are currently two methods provided by GDMiniScript to GDScript, to allow access to variables in the current MiniScript Global Context.
 
 #### get_ms_global & set_ms_global
 Usage is best explained with the following trivial GDScript example
