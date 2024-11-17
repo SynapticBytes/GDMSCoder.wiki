@@ -1,1 +1,1 @@
-[Wiki Home](https://github.com/SynapticBytes/GDMSCoder/wiki)
+[GDMSCoder Home](https://github.com/SynapticBytes/GDMSCoder)
