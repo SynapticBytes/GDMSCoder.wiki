@@ -38,13 +38,21 @@ func _on_pressed():
 	%GDMSEditor.set_ms_global("godot_variant",global_value, true)
 ```
 
-In this example, %GDMSEditor is the unique node name for the GDMiniScript extension. When the `_on_pressed` event is triggered, a variant variable is assigned the value of the MiniScript variable "test_var", if it exists, when the get_ms_global method is called. If the named variable does not exist in the Global context, a null value is returned. If  there is an error looking up the value due to unforeseen circumstances, the executing script will be stopped and a log message printed. As the value returned is a variant, that value is then cast to a string and set to the nodes "text" property.
+In this example, %GDMSEditor is the unique node name for the GDMiniScript extension. When the `_on_pressed` event is triggered, a variant variable is assigned the value of the MiniScript variable "test_var", if it exists, when the get_ms_global method is called. If the named variable does not exist in the Global context, a null value is returned. If  there is an error looking up the value due to unforeseen circumstances, the executing script will be stopped and a log message printed. 
+
+When this method is called, if it is successful, a `gdms_global_received` signal will be emitted with parameter values of the variable name and variable value retrieved. This could be used by other nodes in your project, to trigger them (via the initial method call and the resulting signal) to process the global value.
+
+The next line simply sets the current nodes `text` property. As the value returned is a variant, that value is then cast to a string to match the property type.
 
 The last line of code uses the `set_ms_global` method to store the retrieved value back into the Global context, converting it from a Godot Variant type, to a MiniScript Value type in the process. The variable name stored to is "godot_variant". 
+
+When this method is called, if it is successful, a `gdms_global_set` signal will be emitted with parameter values of the variable name and variable value set. This could be used by other nodes in your project, to notify them that a Global variable has been updated via GDScript.
 
 Note the final boolean parameter to the call. This is auto_global flag. When this is false, a check will be performed before creating a new Global variable, to see if that variable already exists. If it does not exist in the Global context, the call will fail and return false. This avoids having GDScript code polluting the MiniScript Global context with new variables which are outside of the user script control. If auto_global is set to true, either an existing Global variable that matches the name will have its value updated, or a new variable with this name will be created, and the call will return true.
 
 One other condition will return a false value from this call. If, for some reason, the GDMiniScript virtual machine does not exist, a false value will be returned and a log message printed.
+
+Keep in mind when using this method, that you are updating variables that the user scripts also have access to, so you have to be careful that you are not overriding variable values that they are trying to use in their scripts.
 
 ### Preserving Globals
 
